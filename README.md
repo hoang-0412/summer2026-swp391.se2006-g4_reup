@@ -155,4 +155,3 @@
 | `AL-MSG-08` | Truy cập trái phép Access Logs | You do not have permission to view access logs. | Error |
 | `AL-MSG-09` | Lỗi hệ thống / cơ sở dữ liệu | Unable to load access logs. Please try again later. | Error |
 | `AL-MSG-10` | Nhật ký chỉ đọc | Access log records are read-only and cannot be modified. | Info |
-``` [cite: 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 35, 36, 37, 40, 41, 43, 44, 45, 47, 50, 51, 53, 55, 57, 59, 61, 62, 63, 64, 65, 67, 68, 69, 70, 72, 73, 74, 75, 76, 77, 78, 80, 81, 83, 84, 86, 87, 88, 89, 91, 93, 94, 95, 96, 97, 98, 99, 100, 103, 104, 105, 106, 107, 109, 110, 111, 112, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155]
