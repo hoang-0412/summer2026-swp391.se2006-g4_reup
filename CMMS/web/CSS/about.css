@@ -1,0 +1,33 @@
+/* Namespace cô lập giao diện trang About */
+.cmms-about-container {
+    display: block;
+    width: 100%;
+}
+
+/* Thẻ thông tin thành viên kiểu mới */
+.cmms-about-container .about-member-card {
+    background-color: #ffffff;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.cmms-about-container .about-member-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 15px rgba(0,0,0,0.06);
+}
+
+/* Khung bọc avatar tỷ lệ vuông 1:1 chuẩn UI */
+.cmms-about-container .member-avatar-box {
+    position: relative;
+    overflow: hidden;
+    padding-top: 100%;
+    background-color: #f8f9fa;
+}
+
+.cmms-about-container .member-avatar-box img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}

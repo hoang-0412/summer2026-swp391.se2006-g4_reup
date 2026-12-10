@@ -1,0 +1,101 @@
+/* Styling for Staff Export Request Detail & Print Invoice */
+
+@media print {
+    /* Hide standard web layout when printing */
+    header, footer, .sidebar-wrapper, .container {
+        display: none !important;
+    }
+    body {
+        background-color: #fff !important;
+        color: #000 !important;
+        font-family: "Times New Roman", Times, serif !important;
+    }
+    .dashboard-wrapper {
+        display: block !important;
+    }
+    .content {
+        padding: 0 !important;
+        margin: 0 !important;
+    }
+    /* Display printable invoice section only */
+    .print-invoice {
+        display: block !important;
+    }
+    .print-invoice-signature-row {
+        margin-top: 80px !important;
+    }
+}
+
+@media screen {
+    .print-invoice {
+        display: none !important;
+    }
+}
+
+/* Print Invoice Typography and Layout Helpers */
+.print-invoice-title {
+    color: #0d2a4d;
+    font-family: 'Times New Roman', serif;
+}
+
+.print-invoice-subtitle {
+    font-size: 12px;
+}
+
+.print-invoice-form-no {
+    font-size: 14px;
+    text-transform: uppercase;
+}
+
+.print-invoice-form-sub {
+    font-size: 11px;
+}
+
+.print-invoice-divider {
+    border-top: 2px solid #000;
+    margin: 15px 0;
+}
+
+.print-invoice-header-title {
+    font-family: 'Times New Roman', serif;
+    font-size: 28px;
+}
+
+.print-invoice-code {
+    font-size: 14px;
+    font-style: italic;
+}
+
+.print-invoice-date {
+    font-size: 13px;
+}
+
+.print-invoice-info-row {
+    line-height: 1.8;
+    font-size: 15px;
+}
+
+.print-invoice-table {
+    font-size: 14px;
+    border: 1px solid #000;
+}
+
+.print-invoice-table thead tr {
+    background-color: #f2f2f2 !important;
+    -webkit-print-color-adjust: exact;
+    font-weight: bold;
+    border-bottom: 2px solid #000;
+}
+
+.print-invoice-table tbody tr {
+    border-bottom: 1px solid #000;
+}
+
+.print-invoice-signature-role {
+    font-size: 11px;
+    font-style: italic;
+}
+
+.col-w-8 { width: 8%; }
+.col-w-15 { width: 15%; }
+.col-w-25 { width: 25%; }

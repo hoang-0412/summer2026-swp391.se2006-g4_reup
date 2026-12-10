@@ -1,0 +1,375 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+
+:root {
+    --primary-navy: #06152b;
+    --dark-navy: #040d1c;
+    --accent-yellow: #ffc107;
+    --accent-yellow-hover: #e0a800;
+    --text-white: #ffffff;
+    --text-muted-white: rgba(255, 255, 255, 0.75);
+    --font-primary: 'Plus Jakarta Sans', 'Segoe UI', -apple-system, sans-serif;
+
+    /* Card Accent Colors */
+    --color-dashboard: #3b82f6;
+    --bg-dashboard: rgba(59, 130, 246, 0.1);
+
+    --color-materials: #10b981;
+    --bg-materials: rgba(16, 185, 129, 0.1);
+
+    --color-suppliers: #8b5cf6;
+    --bg-suppliers: rgba(139, 92, 246, 0.1);
+
+    --color-warehouse: #f97316;
+    --bg-warehouse: rgba(249, 115, 22, 0.1);
+
+    --color-inventory: #06b6d4;
+    --bg-inventory: rgba(6, 182, 212, 0.1);
+
+    --color-reports: #ec4899;
+    --bg-reports: rgba(236, 72, 153, 0.1);
+}
+
+body {
+    font-family: var(--font-primary);
+    background-color: #f8fafc;
+    color: #1e293b;
+    overflow-x: hidden;
+}
+
+/* ==========================================================================
+   HERO SECTION
+   ========================================================================== */
+.hero {
+    background-image: linear-gradient(180deg, rgba(6, 21, 43, 0.7) 0%, rgba(6, 21, 43, 0.85) 100%), url('../assests/images/hero-banner.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    min-height: 700px;
+    display: flex;
+    align-items: center;
+    padding-top: 100px;
+    padding-bottom: 180px; /* Leave space for overlapping feature cards */
+    position: relative;
+}
+
+.hero-content {
+    z-index: 2;
+    max-width: 900px;
+}
+
+.hero h1 {
+    font-size: 3.8rem;
+    font-weight: 800;
+    line-height: 1.2;
+    letter-spacing: -1.5px;
+    color: var(--text-white);
+    margin-bottom: 24px;
+}
+
+.hero p {
+    font-size: 1.25rem;
+    line-height: 1.7;
+    color: var(--text-muted-white);
+    margin-bottom: 35px;
+    max-width: 650px;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 15px;
+}
+
+.hero-buttons .btn-explore {
+    background-color: var(--accent-yellow);
+    border: none;
+    color: var(--dark-navy);
+    font-weight: 700;
+    font-size: 16px;
+    padding: 14px 28px;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.hero-buttons .btn-explore:hover {
+    background-color: var(--accent-yellow-hover);
+    box-shadow: 0 4px 15px rgba(255, 193, 7, 0.4);
+    transform: translateY(-1px);
+}
+
+.hero-buttons .btn-demo {
+    background-color: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    color: var(--text-white);
+    font-weight: 600;
+    font-size: 16px;
+    padding: 14px 28px;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.hero-buttons .btn-demo:hover {
+    background-color: rgba(255, 255, 255, 0.08);
+    border-color: var(--text-white);
+    transform: translateY(-1px);
+}
+
+/* ==========================================================================
+   FEATURES SECTION
+   ========================================================================== */
+.features {
+    margin-top: -120px; /* Overlap with hero banner */
+    position: relative;
+    z-index: 10;
+    padding-bottom: 70px;
+}
+
+.feature-card {
+    background: #ffffff;
+    border: 1px solid rgba(226, 232, 240, 0.8);
+    border-radius: 16px;
+    padding: 30px 20px;
+    height: 100%;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.feature-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+}
+
+/* Icon Container with dynamic styling */
+.feature-icon-wrapper {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 20px;
+    font-size: 22px;
+    transition: transform 0.3s ease;
+}
+
+.feature-card:hover .feature-icon-wrapper {
+    transform: scale(1.1);
+}
+
+.feature-card h4 {
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--primary-navy);
+    margin-bottom: 12px;
+}
+
+.feature-card p {
+    font-size: 13px;
+    color: #64748b;
+    line-height: 1.6;
+    margin-bottom: 20px;
+    flex-grow: 1;
+}
+
+.feature-link {
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: gap 0.2s ease;
+}
+
+.feature-card:hover .feature-link {
+    gap: 10px;
+}
+
+/* Individual Feature Theme Overrides */
+.feature-dashboard .feature-icon-wrapper {
+    color: var(--color-dashboard);
+    background-color: var(--bg-dashboard);
+}
+.feature-dashboard .feature-link {
+    color: var(--color-dashboard);
+}
+
+.feature-materials .feature-icon-wrapper {
+    color: var(--color-materials);
+    background-color: var(--bg-materials);
+}
+.feature-materials .feature-link {
+    color: var(--color-materials);
+}
+
+.feature-suppliers .feature-icon-wrapper {
+    color: var(--color-suppliers);
+    background-color: var(--bg-suppliers);
+}
+.feature-suppliers .feature-link {
+    color: var(--color-suppliers);
+}
+
+.feature-warehouse .feature-icon-wrapper {
+    color: var(--color-warehouse);
+    background-color: var(--bg-warehouse);
+}
+.feature-warehouse .feature-link {
+    color: var(--color-warehouse);
+}
+
+.feature-inventory .feature-icon-wrapper {
+    color: var(--color-inventory);
+    background-color: var(--bg-inventory);
+}
+.feature-inventory .feature-link {
+    color: var(--color-inventory);
+}
+
+.feature-reports .feature-icon-wrapper {
+    color: var(--color-reports);
+    background-color: var(--bg-reports);
+}
+.feature-reports .feature-link {
+    color: var(--color-reports);
+}
+
+/* ==========================================================================
+   STATS SECTION
+   ========================================================================== */
+.stats {
+    background-color: var(--primary-navy);
+    color: var(--text-white);
+    padding: 60px 0;
+    position: relative;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* Stats Separators */
+@media (min-width: 768px) {
+    .stat-col:not(:last-child) {
+        border-right: 1px solid rgba(255, 255, 255, 0.15);
+    }
+}
+
+.stat-item {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    padding: 10px 0;
+}
+
+.stat-icon-box {
+    width: 55px;
+    height: 55px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+}
+
+.stat-text {
+    text-align: left;
+}
+
+.stat-text h2 {
+    font-size: 2.1rem;
+    font-weight: 800;
+    margin-bottom: 2px;
+    line-height: 1.1;
+    letter-spacing: -0.5px;
+}
+
+.stat-text p {
+    font-size: 14px;
+    color: var(--text-muted-white);
+    margin-bottom: 0;
+    font-weight: 500;
+}
+
+/* Individual Stat Icon Styles */
+.stat-materials .stat-icon-box {
+    color: var(--accent-yellow);
+    background-color: rgba(255, 193, 7, 0.12);
+}
+
+.stat-suppliers .stat-icon-box {
+    color: var(--color-materials);
+    background-color: rgba(16, 185, 129, 0.12);
+}
+
+.stat-warehouses .stat-icon-box {
+    color: var(--color-dashboard);
+    background-color: rgba(59, 130, 246, 0.12);
+}
+
+.stat-transactions .stat-icon-box {
+    color: var(--color-suppliers);
+    background-color: rgba(139, 92, 246, 0.12);
+}
+
+/* ==========================================================================
+   RESPONSIVE OVERRIDES
+   ========================================================================== */
+@media (max-width: 991px) {
+    .hero {
+        text-align: center;
+        padding-top: 80px;
+        padding-bottom: 160px;
+    }
+
+    .hero-content {
+        margin: 0 auto;
+    }
+
+    .hero h1 {
+        font-size: 2.8rem;
+    }
+
+    .hero p {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .hero-buttons {
+        justify-content: center;
+    }
+}
+
+@media (max-width: 767px) {
+    .hero h1 {
+        font-size: 2.2rem;
+    }
+
+    .hero p {
+        font-size: 1.1rem;
+    }
+
+    .features {
+        margin-top: -100px;
+    }
+
+    .stat-col {
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        padding-bottom: 20px;
+        margin-bottom: 20px;
+    }
+
+    .stat-col:last-child {
+        border-bottom: none;
+        padding-bottom: 0;
+        margin-bottom: 0;
+    }
+}
+

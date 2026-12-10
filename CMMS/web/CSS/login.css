@@ -1,0 +1,415 @@
+/* =====================================================
+   login.css — CMMS Login Page
+   Chuyển đổi pixel-perfect từ Figma Make (App.tsx)
+   ===================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+/* ---------- Reset ---------- */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+html, body {
+    height: 100%;
+}
+
+/* ---------- Page background ---------- */
+/* from-slate-50 to-slate-100 (gradient-to-br) */
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 16px;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    color: #0f172a;
+}
+
+/* ---------- Background decorative shapes (opacity-5) ---------- */
+/* 4 bordered boxes rotated — slate-800 / orange-500 / slate-600 */
+.bg-shapes {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.bg-shapes .s1 {
+    position: absolute;
+    top: 80px;
+    left: 80px;
+    width: 220px;
+    height: 220px;
+    border: 2px solid rgba(148, 163, 184, 0.35);
+    transform: rotate(45deg);
+}
+.bg-shapes .s2 {
+    position: absolute;
+    bottom: 80px;
+    right: 80px;
+    width: 170px;
+    height: 170px;
+    border: 2px solid rgba(148, 163, 184, 0.3);
+    transform: rotate(12deg);
+}
+.bg-shapes .s3 {
+    position: absolute;
+    top: 50%;
+    left: 33%;
+    width: 120px;
+    height: 120px;
+    border: 2px solid rgba(148, 163, 184, 0.25);
+    transform: translateY(-50%);
+}
+.bg-shapes .s4 {
+    position: absolute;
+    bottom: 33%;
+    left: 25%;
+    width: 150px;
+    height: 150px;
+    border: 2px solid rgba(148, 163, 184, 0.28);
+    transform: rotate(-12deg);
+}
+
+.bg-shapes .s5 {
+    position: absolute;
+    top: 30%;
+    right: 12%;
+    width: 130px;
+    height: 130px;
+    border: 2px solid rgba(148, 163, 184, 0.28);
+    transform: rotate(20deg);
+}
+.bg-shapes .s6 {
+    position: absolute;
+    bottom: 15%;
+    right: 8%;
+    width: 180px;
+    height: 180px;
+    border: 2px solid rgba(148, 163, 184, 0.22);
+    transform: rotate(5deg);
+}
+.login-wrapper {
+    position: relative;
+    z-index: 10;
+    width: 100%;
+    max-width: 448px;   /* Tailwind max-w-md = 28rem = 448px */
+    padding: 0 24px;
+}
+
+/* ---------- Card (bg-white rounded-2xl shadow-2xl border) ---------- */
+.login-card {
+    background: #ffffff;
+    border-radius: 16px;          /* rounded-2xl */
+    box-shadow:
+        0 25px 50px -12px rgba(0,0,0,0.25);  /* shadow-2xl */
+    border: 1px solid #e2e8f0;    /* border-slate-200 */
+    overflow: hidden;
+}
+
+/* ---------- Header (from-slate-800 to-slate-700 px-8 py-10) ---------- */
+.login-header {
+    background: linear-gradient(90deg, #1e293b 0%, #334155 100%);
+    padding: 40px 32px;           /* py-10 px-8 */
+    text-align: center;
+}
+
+/* App icon (w-16 h-16 bg-orange-500 rounded-xl mb-4) */
+.app-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 64px;
+    height: 64px;
+    background: #f97316;          /* orange-500 */
+    border-radius: 12px;          /* rounded-xl */
+    margin-bottom: 16px;          /* mb-4 */
+}
+
+.app-icon svg {
+    width: 40px;                  /* w-10 */
+    height: 40px;
+    color: #fff;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* h1 → text-2xl font-medium */
+.app-title {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: #ffffff;
+    line-height: 1.5;
+    margin-bottom: 8px;           /* mb-2 */
+}
+
+/* text-slate-300 text-sm */
+.app-subtitle {
+    font-size: 0.875rem;
+    color: #cbd5e1;
+    line-height: 1.5;
+}
+
+/* text-slate-400 text-xs mt-2 */
+.app-tagline {
+    font-size: 0.75rem;
+    color: #94a3b8;
+    margin-top: 8px;
+}
+
+/* ---------- Form section (px-8 py-8) ---------- */
+.login-body {
+    padding: 28px 32px 24px;
+}
+
+/* space-y-5 → gap between form children */
+.login-form {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+}
+
+/* Explicit margins so gap works even if flex is overridden by browser */
+.login-form .field-wrapper + .field-wrapper {
+    margin-top: 16px;
+}
+.login-form .btn-signin                      {
+    margin-top: 20px;
+}
+
+/* ---------- Input fields ---------- */
+/* px-4 py-3.5 border border-slate-300 rounded-lg bg-white */
+.field-wrapper {
+    position: relative;
+}
+
+.field-input {
+    width: 100%;
+    padding: 14px 16px;           /* py-3.5 px-4 */
+    border: 1px solid #e2e8f0;    /* softer border */
+    border-radius: 8px;           /* rounded-lg */
+    background: #f1f5f9;          /* slate-100 tint like mockup */
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 400;
+    color: #0f172a;               /* slate-900 */
+    line-height: 1.5;
+    outline: none;
+    transition: border-color 0.15s, box-shadow 0.15s, background 0.15s;
+    -webkit-appearance: none;
+    appearance: none;
+}
+
+.field-input::placeholder {
+    color: #94a3b8;
+}  /* slate-400 */
+
+/* focus:ring-2 focus:ring-blue-500 focus:border-transparent */
+.field-input:focus {
+    border-color: transparent;
+    box-shadow: 0 0 0 2px #3b82f6;
+}
+
+/* error state: border-red-500 */
+.field-input.error {
+    border-color: #ef4444;
+}
+.field-input.error:focus {
+    border-color: transparent;
+    box-shadow: 0 0 0 2px #ef4444;
+}
+
+/* password field: pr-12 */
+.field-input.has-eye {
+    padding-right: 48px;
+}
+
+/* Eye toggle (absolute right-3 top-1/2 -translate-y-1/2) */
+.toggle-password {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    color: #94a3b8;               /* slate-400 */
+    transition: color 0.15s;
+    outline: none;
+    line-height: 0;
+}
+.toggle-password:hover {
+    color: #475569;
+}  /* slate-600 */
+
+.toggle-password svg {
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    display: block;
+}
+
+/* ---------- Sign In Button ---------- */
+/* w-full py-3.5 bg-gradient-to-r from-blue-600 to-blue-700 rounded-lg mt-6 shadow-lg shadow-blue-500/30 */
+.btn-signin {
+    width: 100%;
+    padding: 14px 16px;           /* py-3.5 */
+    background: linear-gradient(90deg, #2563eb 0%, #1d4ed8 100%);
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 500;
+    line-height: 1.5;
+    border: none;
+    border-radius: 8px;           /* rounded-lg */
+    cursor: pointer;
+    margin-top: 4px;              /* form gap already handles most spacing */
+    box-shadow: 0 10px 15px -3px rgba(59,130,246,0.3),
+        0 4px 6px -4px rgba(59,130,246,0.3);
+    transition: background 0.15s, box-shadow 0.15s, transform 0.1s, opacity 0.15s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;                     /* gap-2 */
+    -webkit-appearance: none;
+    appearance: none;
+}
+
+/* hover:from-blue-700 hover:to-blue-800 */
+.btn-signin:hover:not(:disabled) {
+    background: linear-gradient(90deg, #1d4ed8 0%, #1e40af 100%);
+    box-shadow: 0 10px 20px -3px rgba(59,130,246,0.4),
+        0 4px 6px -4px rgba(59,130,246,0.4);
+}
+
+.btn-signin:active:not(:disabled) {
+    transform: translateY(1px);
+}
+
+/* disabled:opacity-50 disabled:cursor-not-allowed */
+.btn-signin:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Loading spinner (Loader2 animate-spin equivalent) */
+.spinner {
+    width: 20px;
+    height: 20px;
+    border: 2px solid rgba(255,255,255,0.35);
+    border-top-color: #fff;
+    border-radius: 50%;
+    animation: spin 0.7s linear infinite;
+    flex-shrink: 0;
+}
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* ---------- Footer (px-8 py-4 bg-slate-50 border-t border-slate-200) ---------- */
+.login-footer {
+    padding: 16px 32px;           /* py-4 px-8 */
+    background: #f8fafc;          /* slate-50 */
+    border-top: 1px solid #e2e8f0; /* border-slate-200 */
+    text-align: center;
+}
+
+/* text-xs text-slate-500 */
+.login-footer p {
+    font-size: 0.75rem;
+    color: #64748b;
+}
+
+/* ---------- Toast (floating error — không đẩy layout) ---------- */
+.toast-error {
+    position: fixed;
+    top: 24px;
+    left: 50%;
+    transform: translateX(-50%) translateY(-8px);
+    z-index: 999;
+    background: #1e293b;
+    color: #fca5a5;
+    font-family: inherit;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    padding: 10px 20px;
+    border-radius: 8px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+}
+.toast-error.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 480px) {
+    .login-wrapper {
+        padding: 0 16px;
+    }
+    .login-header  {
+        padding: 32px 24px;
+    }
+    .login-body    {
+        padding: 24px;
+    }
+    .login-footer  {
+        padding: 14px 24px;
+    }
+}
+/* ---------- Back to Home link ---------- */
+.back-home-wrapper {
+    margin-top: 18px;
+    text-align: center;
+}
+
+.back-home-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    color: #64748b;
+    font-size: 0.875rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition: color 0.15s ease, transform 0.15s ease;
+}
+
+.back-home-link:hover {
+    color: #2563eb;
+    transform: translateX(-2px);
+}
+/* Hide browser default password reveal icon */
+.field-input.has-eye::-ms-reveal,
+.field-input.has-eye::-ms-clear {
+    display: none;
+    width: 0;
+    height: 0;
+}
+
+.field-input.has-eye::-webkit-credentials-auto-fill-button,
+.field-input.has-eye::-webkit-caps-lock-indicator {
+    visibility: hidden;
+    display: none !important;
+    pointer-events: none;
+}

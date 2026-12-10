@@ -1,0 +1,14 @@
+/* Import Request Detail Styles */
+.custom-card-header { 
+    background-color: #0d2a4d !important; 
+    color: white !important; 
+}
+.table-center-text th, .table-center-text td {
+    text-align: center;
+}
+.col-w-25 {
+    width: 25%;
+}
+.col-w-30 {
+    width: 30%;
+}
