@@ -1,0 +1,557 @@
+/* ==========================================================================
+   PERMISSION MANAGEMENT (Phân quyền chức năng)
+   Đồng bộ phong cách với admin-dashboard.css
+   ========================================================================== */
+
+.perm-back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    color: #374151;
+    padding: 10px 16px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 14px;
+    transition: all 0.2s ease;
+}
+
+.perm-back-link:hover {
+    background: #2563eb;
+    border-color: #2563eb;
+    color: #ffffff;
+}
+
+/* --- Thông báo thành công --- */
+.perm-alert {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 18px;
+    border-radius: 12px;
+    font-weight: 600;
+    margin-bottom: 22px;
+}
+
+.perm-alert-success {
+    background: #ecfdf5;
+    border: 1px solid #a7f3d0;
+    color: #065f46;
+}
+
+.perm-alert i {
+    font-size: 18px;
+}
+
+/* --- Thanh công cụ chọn role / user --- */
+.perm-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+.perm-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    background: #ffffff;
+    padding: 18px 20px;
+    border-radius: 15px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    flex: 1;
+    min-width: 260px;
+}
+
+.perm-field label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #6b7280;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.perm-field label i {
+    color: #2563eb;
+}
+
+.perm-field select {
+    padding: 11px 14px;
+    border-radius: 10px;
+    border: 1px solid #e5e7eb;
+    background: #f9fafb;
+    font-size: 15px;
+    color: #111827;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.perm-field select:focus {
+    outline: none;
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    background: #ffffff;
+}
+
+/* --- Trạng thái trống --- */
+.perm-empty {
+    background: #ffffff;
+    border: 2px dashed #e5e7eb;
+    border-radius: 15px;
+    padding: 50px 25px;
+    text-align: center;
+    color: #6b7280;
+}
+
+.perm-empty.small {
+    padding: 30px 20px;
+    border: none;
+    background: #f9fafb;
+}
+
+.perm-empty i {
+    font-size: 34px;
+    color: #cbd5e1;
+    margin-bottom: 12px;
+}
+
+.perm-empty p {
+    margin: 0;
+    font-size: 15px;
+}
+
+/* --- Card phân quyền --- */
+.perm-card {
+    margin-bottom: 25px;
+    padding: 0;
+    overflow: hidden;
+}
+
+.perm-card-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 22px 25px;
+    border-bottom: 1px solid #eef2f7;
+    flex-wrap: wrap;
+}
+
+.perm-card-head h3 {
+    margin: 0;
+    font-size: 18px;
+    color: #111827;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.perm-sub {
+    margin: 6px 0 0 0;
+    font-size: 13px;
+    color: #6b7280;
+}
+
+.perm-tier-badge {
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 20px;
+    color: #ffffff;
+}
+
+.perm-tier-badge.tier-1 {
+    background: #2563eb;
+}
+
+.perm-tier-badge.tier-2 {
+    background: #7c3aed;
+}
+
+.perm-head-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.perm-mini-btn {
+    background: #f1f5f9;
+    border: 1px solid #e2e8f0;
+    color: #475569;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 7px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.perm-mini-btn:hover {
+    background: #2563eb;
+    border-color: #2563eb;
+    color: #ffffff;
+}
+
+/* --- Nhóm module --- */
+.perm-module-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    font-weight: 700;
+    color: #1f2937;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    padding: 18px 25px 10px 25px;
+}
+
+.perm-module-title i {
+    color: #f59e0b;
+}
+
+/* --- Lưới các quyền --- */
+.perm-grid {
+    display: grid;
+    grid-template-columns: 1fr;   /* mỗi chức năng nằm riêng 1 hàng */
+    gap: 12px;
+    padding: 0 25px 8px 25px;
+}
+
+.perm-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: #f9fafb;
+    border: 1px solid #eef2f7;
+    border-radius: 10px;
+    padding: 12px 14px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.perm-item:hover {
+    border-color: #bfdbfe;
+    background: #eff6ff;
+}
+
+.perm-item input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    accent-color: #2563eb;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.perm-item-text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+}
+
+.perm-label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #111827;
+}
+
+.perm-code {
+    font-size: 12px;
+    color: #9ca3af;
+    font-family: 'Consolas', 'Courier New', monospace;
+}
+
+/* --- Footer card / nút lưu --- */
+.perm-card-footer {
+    display: flex;
+    justify-content: flex-end;
+    padding: 18px 25px 22px 25px;
+    border-top: 1px solid #eef2f7;
+    margin-top: 10px;
+}
+
+.perm-save-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: #2563eb;
+    color: #ffffff;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-shadow: 0 2px 6px rgba(37, 99, 235, 0.25);
+}
+
+.perm-save-btn:hover {
+    background: #1d4ed8;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.35);
+}
+
+/* --- Responsive --- */
+@media (max-width: 768px) {
+    .perm-card-head {
+        flex-direction: column;
+    }
+    .perm-head-actions {
+        width: 100%;
+    }
+    .perm-mini-btn {
+        flex: 1;
+    }
+    .perm-grid {
+        grid-template-columns: 1fr;
+    }
+    .perm-card-footer {
+        justify-content: stretch;
+    }
+    .perm-save-btn {
+        width: 100%;
+        justify-content: center;
+    }
+    .perm-alert-warning {
+        background: #fffbeb;
+        border: 1px solid #fde68a;
+        color: #92400e;
+    }
+
+}
+/* ==========================================================================
+   PERMISSION SCREEN OPTIMIZED UI
+   Nhóm quyền theo module, accordion, search, grid nhiều cột
+   ========================================================================== */
+
+/* Card chứa form */
+.perm-card {
+    overflow: visible;
+}
+
+/* Header card */
+.perm-card-head {
+    align-items: center;
+}
+
+/* Nhóm nút thao tác */
+.perm-head-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+/* Ô tìm kiếm */
+.perm-search-box {
+    position: relative;
+    padding: 16px 25px;
+    border-bottom: 1px solid #eef2f7;
+    background: #ffffff;
+}
+
+.perm-search-box i {
+    position: absolute;
+    left: 40px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #94a3b8;
+    font-size: 14px;
+}
+
+.perm-search-input {
+    width: 100%;
+    padding: 12px 14px 12px 42px;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    background: #f9fafb;
+    font-size: 14px;
+    color: #111827;
+    transition: all 0.2s ease;
+}
+
+.perm-search-input:focus {
+    outline: none;
+    border-color: #2563eb;
+    background: #ffffff;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+/* Accordion module */
+.perm-module {
+    border-bottom: 1px solid #eef2f7;
+    background: #ffffff;
+}
+
+.perm-module:last-of-type {
+    border-bottom: none;
+}
+
+/* Header module */
+.perm-module-summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 16px 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    user-select: none;
+    transition: background 0.2s ease;
+}
+
+.perm-module-summary:hover {
+    background: #f8fafc;
+}
+
+.perm-module-summary::-webkit-details-marker {
+    display: none;
+}
+
+/* Mũi tên accordion */
+.perm-module-summary::before {
+    content: "▶";
+    color: #64748b;
+    font-size: 12px;
+    margin-right: 8px;
+    transition: transform 0.2s ease;
+}
+
+.perm-module[open] .perm-module-summary::before {
+    content: "▼";
+}
+
+/* Tên module */
+.perm-module-name {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex: 1;
+    font-size: 14px;
+    font-weight: 800;
+    color: #1f2937;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+}
+
+.perm-module-name i {
+    color: #f59e0b;
+}
+
+/* Số lượng quyền đã chọn */
+.perm-module-count {
+    flex-shrink: 0;
+    font-size: 12px;
+    font-weight: 700;
+    color: #2563eb;
+    background: #eff6ff;
+    border: 1px solid #dbeafe;
+    padding: 5px 10px;
+    border-radius: 999px;
+}
+
+/* Grid quyền: nhiều cột thay vì 1 cột */
+.perm-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 12px;
+    padding: 0 25px 18px 25px;
+}
+
+/* Item quyền */
+.perm-item {
+    min-height: 64px;
+    align-items: flex-start;
+}
+
+.perm-item input[type="checkbox"] {
+    margin-top: 2px;
+}
+
+/* Text quyền */
+.perm-label {
+    line-height: 1.35;
+}
+
+.perm-code {
+    word-break: break-word;
+}
+
+/* Khi search không khớp thì ẩn */
+.perm-item.is-hidden {
+    display: none;
+}
+
+.perm-module.is-hidden {
+    display: none;
+}
+
+/* Footer lưu quyền cố định cuối màn hình */
+.perm-card-footer {
+    position: sticky;
+    bottom: 0;
+    z-index: 20;
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(10px);
+    border-top: 1px solid #e5e7eb;
+    box-shadow: 0 -8px 20px rgba(15, 23, 42, 0.06);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .perm-card-head {
+        align-items: flex-start;
+    }
+
+    .perm-head-actions {
+        width: 100%;
+    }
+
+    .perm-mini-btn {
+        flex: 1;
+        min-width: 120px;
+    }
+
+    .perm-module-summary {
+        align-items: flex-start;
+    }
+
+    .perm-grid {
+        grid-template-columns: 1fr;
+        padding: 0 16px 16px 16px;
+    }
+
+    .perm-search-box {
+        padding: 14px 16px;
+    }
+
+    .perm-search-box i {
+        left: 30px;
+    }
+}
+/* Giữ cụm nút Tầng 1/Tầng 2 không bị xuống dòng */
+.perm-card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.perm-card-head > div:first-child {
+    flex: 1;
+    min-width: 0;
+}
+
+.perm-head-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: nowrap;
+    flex-shrink: 0;
+}
+
+.perm-mini-btn {
+    white-space: nowrap;
+}

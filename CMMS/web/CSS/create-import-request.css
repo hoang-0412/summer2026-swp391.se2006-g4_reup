@@ -1,0 +1,58 @@
+/* Create Import Request Page Styles */
+.wrapper { 
+    display: flex; 
+    width: 100%; 
+    min-height: 100vh; 
+}
+
+#sidebar { 
+    min-width: 250px; 
+    max-width: 250px; 
+    background: #343a40; 
+    color: white; 
+    transition: all 0.3s;
+}
+
+#content { 
+    width: 100%; 
+    padding: 25px; 
+    background: #f8f9fa; 
+}
+
+.card-header { 
+    background-color: #0d1e33 !important; 
+    color: white; 
+    padding: 15px;
+}
+
+.card { 
+    border: none;
+    border-top: 4px solid #0d1e33; 
+    box-shadow: 0 0.125rem 0.25rem rgba(0,0,0,0.075);
+}
+
+.btn-primary { 
+    background-color: #0d1e33 !important; 
+    border-color: #0d1e33 !important; 
+}
+
+.btn-primary:hover { 
+    background-color: #1a3a60 !important; 
+    border-color: #1a3a60 !important;
+}
+
+.btn-info {
+    color: white !important;
+}
+
+.table thead {
+    background-color: #f1f1f1;
+}
+
+.unit-select-width {
+    min-width: 90px;
+}
+
+.col-w-45 { width: 45%; }
+.col-w-25 { width: 25%; }
+.col-w-15 { width: 15%; }

@@ -1,0 +1,407 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+
+:root {
+    --primary-navy: #001533;
+    --dark-navy: #000c1f;
+    --accent-yellow: #ffc107;
+    --accent-yellow-hover: #e0a800;
+    --text-white: #ffffff;
+    --text-muted-white: rgba(255, 255, 255, 0.7);
+    --font-primary: 'Plus Jakarta Sans', 'Segoe UI', -apple-system, sans-serif;
+}
+
+/* ==========================================================================
+   HEADER / NAVBAR STYLE
+   ========================================================================== */
+.navbar-custom {
+    background-color: var(--primary-navy);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+    transition: all 0.3s ease;
+}
+
+.navbar-custom.scrolled {
+    padding-top: 10px !important;
+    padding-bottom: 10px !important;
+    background-color: rgba(0, 21, 51, 0.95) !important;
+    backdrop-filter: blur(8px);
+}
+
+.navbar-brand {
+    text-decoration: none;
+}
+
+.brand-title {
+    font-weight: 800;
+    letter-spacing: -0.5px;
+}
+
+.brand-divider {
+    align-self: center;
+}
+
+.nav-link {
+    color: var(--text-muted-white) !important;
+    font-size: 14px;
+    font-weight: 500;
+    padding: 10px 15px !important;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    position: relative;
+    transition: all 0.3s ease;
+}
+
+.nav-link i.nav-icon {
+    font-size: 15px;
+    opacity: 0.85;
+}
+
+.nav-link:hover {
+    color: var(--accent-yellow) !important;
+}
+
+.nav-link.active {
+    color: var(--accent-yellow) !important;
+    font-weight: 600;
+}
+
+/* Underline indicator for active item on larger screens */
+@media (min-width: 1200px) {
+    .nav-link.active::after {
+        content: '';
+        position: absolute;
+        bottom: -15px;
+        left: 15px;
+        right: 15px;
+        height: 3px;
+        background-color: var(--accent-yellow);
+        border-radius: 3px 3px 0 0;
+    }
+
+    .navbar-custom.scrolled .nav-link.active::after {
+        bottom: -8px;
+    }
+}
+
+/* Auth Button */
+.btn-login-custom {
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    color: var(--text-white) !important;
+    font-size: 14px;
+    font-weight: 600;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+}
+
+.btn-login-custom:hover {
+    background-color: rgba(255, 255, 255, 0.08);
+    border-color: var(--text-white);
+}
+
+/* ==========================================================================
+   FOOTER STYLE
+   ========================================================================== */
+.footer-custom {
+    background-color: #ffffff;
+    font-size: 14px;
+    border-top: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.footer-col h5 {
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.footer-links li {
+    margin-bottom: 12px;
+}
+
+.footer-links a {
+    color: #64748b;
+    text-decoration: none;
+    transition: all 0.2s ease;
+    font-size: 13.5px;
+}
+
+.footer-links a:hover {
+    color: var(--primary-navy);
+    padding-left: 4px;
+    font-weight: 600;
+}
+
+.footer-contact li i {
+    font-size: 16px;
+    width: 20px;
+    text-align: center;
+}
+
+/* Social media icons */
+.footer-socials {
+    display: flex;
+    gap: 12px;
+}
+
+.social-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-white) !important;
+    font-size: 15px;
+    text-decoration: none !important;
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.social-icon:hover {
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+}
+
+.social-icon.facebook {
+    background-color: #3b5998;
+}
+
+.social-icon.twitter {
+    background-color: #1da1f2;
+}
+
+.social-icon.linkedin {
+    background-color: #0077b5;
+}
+
+.social-icon.youtube {
+    background-color: #ff0000;
+}
+
+/* ==========================================================================
+   RESPONSIVE OVERRIDES
+   ========================================================================== */
+@media (max-width: 1200px) {
+    .navbar-collapse {
+        background-color: var(--primary-navy);
+        padding: 20px;
+        border-radius: 12px;
+        margin-top: 15px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    }
+
+    .nav-auth-buttons {
+        margin-top: 15px;
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .nav-auth-buttons .btn {
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+/* ==========================================================================
+   USER AVATAR DROPDOWN  (post-login)
+   ========================================================================== */
+.user-dropdown {
+    position: relative;
+}
+
+/* ── Trigger button ──────────────────────────────────────────── */
+.user-avatar-btn {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 10px;
+    padding: 6px 12px 6px 6px;
+    cursor: pointer;
+    transition: background 0.25s ease, border-color 0.25s ease;
+    color: var(--text-white);
+}
+
+.user-avatar-btn:hover,
+.user-avatar-btn[aria-expanded="true"] {
+    background: rgba(255, 255, 255, 0.12);
+    border-color: rgba(255, 255, 255, 0.35);
+}
+
+/* ── Avatar circle (initials) ─────────────────────────────────── */
+.avatar-circle {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #3b82f6, #1e40af);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-family: var(--font-primary);
+    letter-spacing: 0.5px;
+    box-shadow: 0 2px 8px rgba(59, 130, 246, 0.45);
+}
+
+/* ── Inline name + role ────────────────────────────────────────── */
+.user-info-inline {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.25;
+    text-align: left;
+}
+
+.user-fullname {
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--text-white);
+    white-space: nowrap;
+    font-family: var(--font-primary);
+}
+
+.user-role {
+    font-size: 11px;
+    color: rgba(255, 255, 255, 0.55);
+    font-weight: 400;
+    white-space: nowrap;
+    font-family: var(--font-primary);
+}
+
+/* ── Chevron icon ─────────────────────────────────────────────── */
+.chevron-icon {
+    width: 16px;
+    height: 16px;
+    color: rgba(255, 255, 255, 0.55);
+    transition: transform 0.25s ease;
+    flex-shrink: 0;
+}
+
+.user-avatar-btn[aria-expanded="true"] .chevron-icon {
+    transform: rotate(180deg);
+}
+
+/* ── Dropdown menu ────────────────────────────────────────────── */
+.dropdown-menu-custom {
+    display: none;
+    position: absolute;
+    top: calc(100% + 10px);
+    right: 0;
+    min-width: 190px;
+    background: #ffffff;
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    border-radius: 12px;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.14), 0 2px 8px rgba(0, 0, 0, 0.06);
+    padding: 6px;
+    z-index: 1050;
+    /* slide-down animation */
+    transform-origin: top right;
+    animation: dropdownSlideIn 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.dropdown-menu-custom.show {
+    display: block;
+}
+
+@keyframes dropdownSlideIn {
+    from { opacity: 0; transform: scale(0.95) translateY(-6px); }
+    to   { opacity: 1; transform: scale(1)    translateY(0); }
+}
+
+/* ── Menu items ───────────────────────────────────────────────── */
+.dropdown-item-custom {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 12px;
+    border-radius: 8px;
+    font-size: 13.5px;
+    font-weight: 500;
+    color: #1e293b;
+    text-decoration: none;
+    transition: background 0.18s ease, color 0.18s ease;
+    font-family: var(--font-primary);
+}
+
+.dropdown-item-custom i {
+    width: 16px;
+    text-align: center;
+    color: #64748b;
+    font-size: 13px;
+    transition: color 0.18s ease;
+}
+
+.dropdown-item-custom:hover {
+    background: #f1f5f9;
+    color: #0f172a;
+}
+
+.dropdown-item-custom:hover i {
+    color: #0f172a;
+}
+
+/* Sign Out — red accent */
+.dropdown-item-custom.signout {
+    color: #dc2626;
+}
+
+.dropdown-item-custom.signout i {
+    color: #dc2626;
+}
+
+.dropdown-item-custom.signout:hover {
+    background: #fef2f2;
+    color: #b91c1c;
+}
+
+.dropdown-item-custom.signout:hover i {
+    color: #b91c1c;
+}
+
+/* ── Divider ──────────────────────────────────────────────────── */
+.dropdown-divider-custom {
+    height: 1px;
+    background: #e2e8f0;
+    margin: 4px 0;
+    border-radius: 1px;
+}
+
+/* ── Responsive: mobile stacks ───────────────────────────────── */
+@media (max-width: 1200px) {
+    .dropdown-menu-custom {
+        position: static;
+        box-shadow: none;
+        border: none;
+        background: rgba(255,255,255,0.06);
+        border-radius: 8px;
+        margin-top: 6px;
+    }
+
+    .dropdown-item-custom {
+        color: rgba(255,255,255,0.85);
+    }
+
+    .dropdown-item-custom i {
+        color: rgba(255,255,255,0.6);
+    }
+
+    .dropdown-item-custom:hover {
+        background: rgba(255,255,255,0.1);
+        color: #fff;
+    }
+
+    .dropdown-item-custom.signout {
+        color: #f87171;
+    }
+
+    .dropdown-item-custom.signout i {
+        color: #f87171;
+    }
+
+    .user-info-inline {
+        display: none; /* hide text on tiny viewports, keep avatar only */
+    }
+}
+
+

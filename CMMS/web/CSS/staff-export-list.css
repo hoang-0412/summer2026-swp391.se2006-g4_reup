@@ -1,0 +1,9 @@
+/* Staff Export List Page Styles */
+.status-badge.status-cancelled {
+    background-color: #e2e8f0 !important;
+    color: #475569 !important;
+}
+
+.kpi-title {
+    font-size: 0.9rem;
+}

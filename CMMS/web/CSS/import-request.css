@@ -1,0 +1,116 @@
+
+
+.import-container {
+    margin-top: 3rem;
+}
+
+.import-card {
+    border: none;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+}
+
+.import-card-header {
+    background-color: #0d6efd;
+    color: #ffffff;
+    padding: 1rem 1.5rem;
+}
+
+.import-title {
+    font-size: 1.25rem;
+    font-weight: 600;
+    margin-bottom: 0;
+}
+
+.btn-create-new {
+    background-color: #ffffff;
+    color: #0d6efd;
+    font-weight: bold;
+    border-radius: 4px;
+    transition: all 0.2s ease-in-out;
+}
+
+.btn-create-new:hover {
+    background-color: #f8f9fa;
+    color: #0b5ed7;
+    transform: translateY(-1px);
+}
+
+.import-table {
+    margin-bottom: 0;
+    vertical-align: middle;
+}
+
+.import-table thead {
+    background-color: #212529;
+    color: #ffffff;
+}
+
+.import-table th {
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    letter-spacing: 0.5px;
+    padding: 12px;
+}
+
+.import-table td {
+    padding: 12px;
+    color: #495057;
+}
+
+.request-code-text {
+    font-weight: bold;
+    color: #495057;
+}
+
+.status-badge {
+    padding: 0.5em 0.75em;
+    font-size: 0.75rem;
+    font-weight: 600;
+    border-radius: 4px;
+    display: inline-block;
+}
+
+.status-approved {
+    background-color: #d1e7dd;
+    color: #0f5132;
+}
+
+.status-pending {
+    background-color: #fff3cd;
+    color: #664d03;
+}
+
+.status-rejected {
+    background-color: #f8d7da;
+    color: #842029;
+}
+
+.status-draft {
+    background-color: #e2e3e5;
+    color: #41464b;
+}
+
+
+.btn-action-view {
+    background-color: #0dcaf0;
+    color: #ffffff;
+    font-size: 0.8rem;
+    padding: 4px 10px;
+    border-radius: 4px;
+    text-decoration: none;
+    transition: background-color 0.2s;
+}
+
+.btn-action-view:hover {
+    background-color: #31d2f2;
+    color: #ffffff;
+}
+
+.no-data-text {
+    color: #6c757d;
+    font-style: italic;
+    padding: 2rem 0 !important;
+}

@@ -1,0 +1,759 @@
+
+/*Reset*/
+
+*, *::before, *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body, input, button, select, textarea {
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f5f7fb;
+    color: #333;
+}
+
+/*LAYOUT*/
+
+.profile-layout {
+    display: flex;
+    min-height: 100vh;
+}
+/*MAIN*/
+
+.profile-content {
+    flex: 1;
+    padding: 30px;
+}
+
+.page-header h1 {
+    font-size: 32px;
+    margin-bottom: 8px;
+}
+
+.page-header p {
+    color: #6b7280;
+    margin-bottom: 25px;
+}
+
+.profile-grid {
+    display: grid;
+    grid-template-columns: 320px 1fr;
+    gap: 25px;
+}
+
+.right-section {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+/*CARDS*/
+
+.profile-card,
+.access-card,
+.info-card {
+    background: #fff;
+    border-radius: 18px;
+    padding: 25px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+/*LEFT CARD*/
+
+.profile-card { text-align: center; }
+
+.avatar {
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    background: #2563eb;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 15px;
+    font-size: 28px;
+    font-weight: bold;
+}
+
+.profile-card h2 {
+    font-size: 20px;
+    margin-bottom: 6px;
+}
+
+.role-badge {
+    display: inline-block;
+    margin-top: 10px;
+    background: #ede9fe;
+    color: #7c3aed;
+    padding: 5px 14px;
+    border-radius: 20px;
+    font-size: 13px;
+}
+
+.profile-info { margin-top: 25px; text-align: left; }
+
+.info-item { margin-bottom: 18px; }
+
+.info-item label {
+    display: block;
+    font-size: 13px;
+    color: #6b7280;
+    margin-bottom: 5px;
+}
+
+.info-item span { font-weight: 500; }
+
+.status {
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+}
+
+.active-status { background: #dcfce7; color: #15803d; }
+
+/*TABS*/
+
+.tabs {
+    display: flex;
+    background: #f3f4f6;
+    border-radius: 12px;
+    overflow: hidden;
+    margin-bottom: 25px;
+}
+
+.tab-btn {
+    flex: 1;
+    border: none;
+    background: none;
+    padding: 14px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 14px;
+    color: #6b7280;
+    transition: background 0.2s, color 0.2s;
+}
+
+.tab-btn.active {
+    background: #fff;
+    color: #2563eb;
+    border-radius: 10px;
+}
+
+.tab-content { display: none; }
+.tab-content.active { display: block; }
+
+.security-placeholder {
+    color: #6b7280;
+    font-size: 14px;
+    padding: 16px 0;
+}
+
+/*PROFILE DETAILS*/
+
+.profile-details {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 20px;
+}
+
+.detail-row {
+    display: flex;
+    align-items: center;
+    padding: 14px 0;
+    border-bottom: 1px solid #f3f4f6;
+    gap: 16px;
+}
+
+.detail-row:last-child { border-bottom: none; }
+
+.detail-row label {
+    min-width: 130px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #6b7280;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.detail-row label i { color: #2563eb; width: 14px; text-align: center; }
+
+.detail-row span { font-size: 15px; color: #1f2937; font-weight: 500; }
+
+/* OPEN MODAL BUTTON*/
+
+.open-modal-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 11px 22px;
+    background: #2563eb;
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: opacity 0.2s, transform 0.1s;
+}
+
+.open-modal-btn:hover  { opacity: 0.9; }
+.open-modal-btn:active { transform: scale(0.98); }
+
+/*MODAL OVERLAY*/
+
+.modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: rgba(0, 0, 0, 0.45);
+    align-items: center;
+    justify-content: center;
+
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.modal-overlay.active,
+.modal-overlay.show {
+    display: flex;
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+/*MODAL BOX*/
+
+.modal-box {
+    background: #fff;
+    border-radius: 16px;
+    padding: 36px 32px 28px;
+    width: 100%;
+    max-width: 500px;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.18);
+    position: relative;
+    animation: modalIn 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes modalIn {
+    from { opacity: 0; transform: translateY(24px) scale(0.97); }
+    to   { opacity: 1; transform: translateY(0)    scale(1);    }
+}
+
+/* Close × button */
+.modal-close{
+    position:absolute;
+    top:18px;
+    right:18px;
+
+    width:36px;
+    height:36px;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    border:none;
+    border-radius:50%;
+
+    background:#f1f5f9;
+    cursor:pointer;
+}
+
+.modal-close:hover{
+    background:#e2e8f0;
+}
+
+/* Header text */
+.modal-header-text { margin-bottom: 20px; }
+.modal-header-text h3 {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #1a1a2e;
+    margin-bottom: 4px;
+}
+.modal-header-text p { font-size: 0.875rem; color: #6b7280; }
+
+/*MODAL ALERTS*/
+
+.modal-alert {
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: 0.875rem;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.modal-error {
+    background: #fef2f2;
+    border: 1px solid #fca5a5;
+    color: #dc2626;
+}
+
+.modal-success {
+    background: #f0fdf4;
+    border: 1px solid #86efac;
+    color: #15803d;
+}
+
+/*MODAL FORM*/
+
+.modal-form .form-group { margin-bottom: 14px; }
+
+.modal-form .form-group label {
+    display: block;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #374151;
+    margin-bottom: 5px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+/* Required star */
+.req { color: #ef4444; margin-left: 2px; }
+
+.modal-form .form-group input {
+    width: 100%;
+    padding: 10px 14px;
+    border: 1.5px solid #e5e7eb;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    color: #1f2937;
+    background: #fafafa;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.modal-form .form-group input:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    background: #fff;
+}
+
+.modal-form .form-group input[readonly] {
+    background: #f3f4f6;
+    color: #9ca3af;
+    cursor: not-allowed;
+}
+
+/* Field-level error */
+.modal-form .form-group input.input-invalid {
+    border-color: #ef4444;
+    box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.1);
+}
+
+.field-error {
+    display: block;
+    margin-top: 4px;
+    font-size: 0.78rem;
+    color: #ef4444;
+    min-height: 16px;
+}
+
+/* Modal action buttons */
+.modal-actions{
+    display:flex;
+    gap:12px;
+    margin-top:24px;
+}
+
+.btn-cancel{
+    flex:1;
+    height:48px;
+
+    border:1px solid #dbe3f0;
+    border-radius:10px;
+
+    background:#fff;
+    color:#374151;
+
+    font-weight:600;
+    cursor:pointer;
+}
+
+.btn-save{
+    flex:2;
+    height:48px;
+
+    border:none;
+    border-radius:10px;
+
+    background:#2563eb;
+    color:#fff;
+
+    font-weight:600;
+    cursor:pointer;
+}
+.btn-save:hover  { opacity: 0.92; }
+.btn-save:active { transform: scale(0.98); }
+
+/*RESPONSIVE*/
+
+@media (max-width: 992px) {
+    .profile-grid { grid-template-columns: 1fr; }
+    .access-grid  { grid-template-columns: 1fr; }
+    .sidebar      { display: none; }
+}
+
+@media (max-width: 520px) {
+    .modal-box { padding: 28px 18px 22px; }
+}
+
+.password-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: 100%;
+}
+
+.password-wrapper input {
+    width: 100%;
+    padding-right: 40px; 
+    box-sizing: border-box;
+}
+
+
+.password-wrapper .toggle-password {
+    position: absolute;
+    right: 15px;      
+    top: 50%;         
+    transform: translateY(-50%);
+    cursor: pointer;
+    color: #6b7280;   
+    font-size: 16px;  
+    transition: color 0.2s ease;
+    z-index: 10;     
+}
+
+
+.password-wrapper .toggle-password:hover {
+    color: #2563eb;  
+}
+
+.password-wrapper input:focus{
+    border-color:#2563eb;
+    background:#fff;
+    box-shadow:0 0 0 3px rgba(37,99,235,.15);
+}
+
+.toggle-password{
+    position:absolute;
+    right:16px;
+    top:50%;
+    transform:translateY(-50%);
+
+    color:#94a3b8;
+    font-size:18px;
+
+    cursor:pointer;
+    z-index:5;
+
+    width:auto;
+    height:auto;
+    border:none;
+    background:none;
+    line-height:1;
+}
+
+.toggle-password:hover{
+    color:#64748b;
+}
+
+/* ── ĐỒNG BỘ ICON MẮT TỪ LOGIN ── */
+.password-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: 100%;
+}
+
+/* Định dạng ô input có icon con mắt */
+.password-wrapper .field-input.has-eye {
+    width: 100%;
+    padding-right: 44px; /* Chừa không gian bên phải cho nút mắt */
+}
+
+/* Nút bấm chứa icon mắt bốc từ login.css sang */
+.password-wrapper .toggle-password {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    padding: 6px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 6px;
+    transition: background-color 0.2s, color 0.2s;
+    z-index: 5;
+}
+
+.password-wrapper .toggle-password:hover {
+    background-color: #f1f5f9; /* Hiệu ứng nền nhẹ khi hover */
+}
+
+/* Cấu hình kích thước đường nét cho SVG mắt giống hệt Đăng nhập */
+.password-wrapper .eyeIcon {
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: #64748b; /* Màu slate-500 */
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: stroke 0.2s;
+}
+
+.password-wrapper .toggle-password:hover .eyeIcon {
+    stroke: #0f172a; /* Đổi màu đậm hơn khi hover vào */
+}
+/* =============================================================
+   ĐỒNG BỘ GIAO DIỆN MODAL ĐỔI MẬT KHẨU THEO STYLE ĐĂNG NHẬP (CMMS)
+   ============================================================= */
+
+/* 1. Định hình lại form nhóm trong modal */
+#passwordModal .form-group {
+    margin-bottom: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+/* Kiểu chữ cho nhãn dữ liệu (Label) */
+#passwordModal .form-group label {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: #334155; /* slate-700 */
+}
+
+/* 2. Khung bao bọc ô nhập liệu và icon con mắt */
+#passwordModal .password-wrapper {
+    position: relative;
+    width: 100%;
+    display: flex;
+    align-items: center;
+}
+
+/* 3. Định dạng ô Input giống hệt bên Đăng nhập (.field-input) */
+#passwordModal .password-wrapper input[type="password"],
+#passwordModal .password-wrapper input[type="text"] {
+    width: 100%;
+    height: 48px; /* Độ cao tiêu chuẩn đăng nhập */
+    padding: 0 48px 0 16px; /* padding phải rộng để tránh đè icon mắt */
+    font-size: 0.95rem;
+    background-color: #f8fafc; /* Nền xám nhẹ slate-50 */
+    border: 1px solid #cbd5e1; /* Viền slate-300 */
+    border-radius: 8px; /* Bo góc 8px chuẩn hệ thống */
+    color: #0f172a; /* Chữ màu slate-900 */
+    outline: none;
+    box-sizing: border-box;
+    transition: all 0.2s ease;
+}
+
+/* Hiệu ứng khi click focus vào ô nhập */
+#passwordModal .password-wrapper input:focus {
+    background-color: #ffffff;
+    border-color: #2563eb; /* Đổi sang viền xanh thương hiệu */
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15); /* Đổ bóng mờ nhẹ bao quanh */
+}
+
+/* 4. Nút bấm chứa icon con mắt (SVG) */
+#passwordModal .password-wrapper .toggle-password {
+    position: absolute;
+    right: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: transparent;
+    border: none;
+    padding: 8px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 6px;
+    z-index: 10;
+    transition: background-color 0.2s;
+}
+
+#passwordModal .password-wrapper .toggle-password:hover {
+    background-color: #f1f5f9; /* Nền hover nhẹ của icon mắt */
+}
+
+/* Định dạng SVG của icon mắt */
+#passwordModal .password-wrapper .eyeIcon {
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: #64748b; /* Màu xám slate-500 */
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: stroke 0.2s;
+}
+
+#passwordModal .password-wrapper .toggle-password:hover .eyeIcon {
+    stroke: #0f172a; /* Mắt đậm lên khi rê chuột */
+}
+
+/* 5. Đồng bộ lại cụm nút bấm bên dưới Modal (Hủy và Lưu thay đổi) */
+#passwordModal .modal-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 24px;
+}
+
+/* Nút Hủy bỏ */
+#passwordModal .btn-cancel {
+    flex: 1;
+    height: 48px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #475569; /* slate-600 */
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+#passwordModal .btn-cancel:hover {
+    background: #f8fafc;
+    color: #0f172a;
+}
+
+/* Nút Lưu Thay Đổi (Lấy nguyên mẫu từ .btn-signin của trang đăng nhập) */
+#passwordModal .btn-save {
+    flex: 2;
+    height: 48px;
+    background-color: #2563eb; /* Màu xanh thương hiệu chuẩn */
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: all 0.2s ease;
+    box-shadow: 0 4px 6px -1px rgba(37, 99, 235, 0.2); /* Đổ bóng nút bấm */
+}
+
+#passwordModal .btn-save:hover {
+    background-color: #1d4ed8; /* Tối màu xuống khi hover */
+}
+
+#passwordModal .btn-save:active {
+    transform: scale(0.98); /* Hiệu ứng lún nút khi click */
+}
+
+/* Đảm bảo form-group, input border, icon định dạng đồng bộ */
+.modal-content {
+    border-radius: 12px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+    border: none;
+}
+
+.modal-header {
+    background-color: #f8f9fa;
+    border-bottom: 1px solid #dee2e6;
+    border-top-left-radius: 12px;
+    border-top-right-radius: 12px;
+}
+
+.modal-body .form-control {
+    border-radius: 6px;
+    padding: 10px 12px;
+    border: 1px solid #ced4da;
+    transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+}
+
+.modal-body .form-control:focus {
+    border-color: #80bdff;
+    box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+}
+
+/* Kiểu dáng nút bấm của cả 2 modal */
+.modal-footer .btn {
+    border-radius: 6px;
+    padding: 8px 20px;
+    font-weight: 500;
+}
+/* Custom bổ sung cho các thành phần UI của lớp Profile cũ */
+.profile-card, .info-card {
+    border: none !important;
+    border-radius: 14px !important;
+    background: #ffffff;
+}
+
+/* Định dạng hình đại diện tròn giữa khối trái */
+.avatar {
+    width: 100px;
+    height: 100px;
+    background: linear-gradient(135deg, #2563eb, #1d4ed8);
+    color: #ffffff;
+    font-size: 32px;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    box-shadow: 0 4px 10px rgba(37, 99, 235, 0.2);
+}
+
+.role-badge {
+    background-color: #eff6ff;
+    color: #2563eb;
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-weight: 600;
+    display: inline-block;
+    font-size: 13px;
+}
+
+/* Định dạng các hàng thông tin chi tiết ở bên phải */
+.detail-row label {
+    width: 160px; /* Độ rộng cố định cho nhãn cột trái */
+    font-weight: 500;
+    margin-bottom: 0;
+    flex-shrink: 0;
+}
+
+.detail-row span {
+    color: #1f2937;
+}
+
+/* Tùy chỉnh đồng nhất giao diện nút bấm */
+.open-modal-btn.btn {
+    border-radius: 8px !important;
+    padding: 10px 20px;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+/* Đảm bảo responsive mượt mà khi co nhỏ trình duyệt */
+@media (max-width: 991.98px) {
+    .detail-row {
+        flex-direction: column;
+        align-items: flex-start !important;
+        gap: 4px;
+    }
+    .detail-row label {
+        width: 100%;
+    }
+}

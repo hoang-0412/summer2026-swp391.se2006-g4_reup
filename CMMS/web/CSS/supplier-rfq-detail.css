@@ -1,0 +1,70 @@
+/**
+ * CMMS Project - Supplier RFQ Detail Stylesheet
+ */
+.detail-info-label {
+    font-weight: 600;
+    color: #4b5563;
+    min-width: 150px;
+    display: inline-block;
+}
+
+.detail-info-value {
+    color: #1f2937;
+}
+
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 1.5rem;
+}
+
+.info-section {
+    background-color: #f9fafb;
+    border: 1px solid #f3f4f6;
+    border-radius: 8px;
+    padding: 1.25rem;
+}
+
+.info-row {
+    margin-bottom: 0.75rem;
+    display: flex;
+    align-items: center;
+}
+
+.info-row:last-child {
+    margin-bottom: 0;
+}
+
+.info-note-box {
+    border-left: 4px solid #3b82f6;
+}
+
+.table-header-rounded {
+    border-top-left-radius: 12px;
+    border-top-right-radius: 12px;
+}
+
+.table-footer-rounded {
+    border-bottom-left-radius: 12px;
+    border-bottom-right-radius: 12px;
+}
+
+.btn-back {
+    height: 40px;
+    padding: 0 16px;
+    border-radius: 8px;
+    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.2s ease;
+}
+
+.btn-back:hover {
+    background-color: #f3f4f6 !important;
+    color: #000 !important;
+}
+
+.rfq-empty-container {
+    border-radius: 12px;
+}

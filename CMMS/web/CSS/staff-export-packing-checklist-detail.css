@@ -1,0 +1,203 @@
+/* CSS for Staff Export Packing Checklist Detail Screen */
+
+.packing-card {
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+    border: none;
+    margin-bottom: 25px;
+    padding: 24px;
+}
+
+.clickable-label {
+    cursor: pointer;
+    font-weight: 500;
+}
+
+.notes-label {
+    font-weight: 600;
+    color: #495057;
+}
+
+.col-w-60px { width: 60px; }
+.col-w-100px { width: 100px; }
+.col-w-150px { width: 150px; }
+.col-w-180px { width: 180px; }
+
+.packing-title {
+    font-size: 24px;
+    font-weight: 700;
+    color: #2b3e50;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.badge-not-started {
+    background-color: #6c757d;
+    color: #fff;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.badge-in-progress {
+    background-color: #fd7e14;
+    color: #fff;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.badge-completed {
+    background-color: #28a745;
+    color: #fff;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.table-custom {
+    width: 100%;
+    margin-bottom: 0;
+    vertical-align: middle;
+}
+
+.table-custom th {
+    background: #f1f3f5;
+    color: #495057;
+    font-weight: 600;
+    border-bottom: 2px solid #dee2e6;
+    padding: 14px;
+}
+
+.table-custom td {
+    padding: 14px;
+    border-bottom: 1px solid #e9ecef;
+}
+
+.table-custom tbody tr:hover {
+    background-color: #f8f9fa;
+    transition: background-color 0.2s ease-in-out;
+}
+
+.btn-success-custom {
+    background: linear-gradient(135deg, #28a745 0%, #218838 100%);
+    border: none;
+    border-radius: 8px;
+    padding: 10px 24px;
+    color: white;
+    font-weight: 600;
+    box-shadow: 0 4px 10px rgba(40, 167, 69, 0.2);
+    transition: all 0.2s;
+}
+
+.btn-success-custom:hover {
+    background: linear-gradient(135deg, #218838 0%, #1e7e34 100%);
+    box-shadow: 0 6px 15px rgba(40, 167, 69, 0.3);
+    transform: translateY(-1px);
+}
+
+.btn-secondary-custom {
+    background: #6c757d;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 20px;
+    color: white;
+    font-weight: 600;
+    transition: all 0.2s;
+}
+
+.btn-secondary-custom:hover {
+    background: #5a6268;
+    transform: translateY(-1px);
+}
+
+.info-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px 30px;
+    margin-bottom: 20px;
+    padding: 15px;
+    background: #f1f3f5;
+    border-radius: 8px;
+}
+
+.info-item {
+    flex: 1 1 200px;
+}
+
+.info-label {
+    font-size: 12px;
+    text-transform: uppercase;
+    color: #6c757d;
+    font-weight: 700;
+    margin-bottom: 4px;
+}
+
+.info-value {
+    font-size: 15px;
+    font-weight: 600;
+    color: #212529;
+}
+
+.packed-qty-input {
+    width: 90px;
+    text-align: center;
+    border-radius: 6px;
+    border: 1px solid #ced4da;
+    padding: 6px;
+}
+
+.remarks-input {
+    border-radius: 6px;
+    border: 1px solid #ced4da;
+    padding: 6px 12px;
+    width: 100%;
+}
+
+.checkbox-custom {
+    width: 22px;
+    height: 22px;
+    cursor: pointer;
+    accent-color: #28a745;
+}
+
+.toast-msg {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 9999;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+.info-card-header {
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.badge-custom-in-progress {
+    background-color: #ffe8cc;
+    color: #d9480f;
+    border: 1px solid #ffd8a8;
+    padding: 6px 16px;
+    border-radius: 6px;
+    font-weight: 600;
+    font-size: 13px;
+}
+
+.badge-custom-completed {
+    background-color: #d3f9d8;
+    color: #2b8a3e;
+    border: 1px solid #b2f2bb;
+    padding: 6px 16px;
+    border-radius: 6px;
+    font-weight: 600;
+    font-size: 13px;
+}

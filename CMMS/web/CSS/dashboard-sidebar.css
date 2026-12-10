@@ -1,0 +1,149 @@
+.dashboard-sidebar {
+    width: 260px;
+    background-color: #ffffff;
+    border-right: 1px solid #e2e8f0;
+    padding: 20px 0; /* Cập nhật padding theo style mới */
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    min-height: 100vh;
+    height: 100%;
+    overflow-y: auto;
+}
+
+.dashboard-sidebar-nav {
+    list-style: none;
+    padding: 0;
+    margin: 12px 0 0 0; /* Tối ưu lại margin để tránh đẩy hai bên */
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.dashboard-sidebar-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 24px; /* Theo style mới */
+    color: #475569;     /* Màu Slate */
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;   /* Đổi từ 550 thành 500 chuẩn font-weight */
+    border-left: 4px solid transparent; /* Mẹo nhỏ: Tạo viền trong suốt trước để khi active không bị giật khung */
+    transition: all 0.2s ease;
+}
+
+.dashboard-sidebar-link i {
+    font-size: 1.1rem;
+    width: 20px;
+    text-align: center;
+    transition: all 0.2s ease;
+    /* Bỏ màu mặc định để icon tự động ăn theo màu chữ (color) của thẻ cha */
+}
+
+/* Hiệu ứng Hover theo phong cách mới */
+.dashboard-sidebar-link:hover {
+    background-color: #f1f5f9; /* Nền xám nhạt mới */
+    color: #2563eb;            /* Chữ xanh Blue */
+}
+
+.dashboard-sidebar-link:hover i {
+    color: #2563eb;
+}
+
+/* Trạng thái Active với vạch xanh bên trái */
+.dashboard-sidebar-link.active {
+    background-color: #eff6ff;     /* Nền xanh dương siêu nhẹ */
+    color: #2563eb;                 /* Chữ xanh Blue */
+    border-left: 4px solid #2563eb; /* Vạch nổi bật bên trái */
+}
+
+.dashboard-sidebar-link.active i {
+    color: #2563eb;
+}
+
+/* Giữ lại badge thông báo từ code cũ của bạn */
+.dashboard-sidebar-badge {
+    margin-left: auto;
+    background-color: #ef4444;
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 20px;
+}
+
+/* --- Giữ nguyên cấu trúc Responsive thích ứng của bạn --- */
+@media (max-width: 992px) {
+    .dashboard-sidebar {
+        width: 100%;
+        min-height: auto; /* Sửa nhẹ để khi lên mobile/tablet không bị chiếm 100vh chiều cao */
+        border-right: none;
+        border-bottom: 1px solid #e2e8f0;
+        padding: 1rem;
+    }
+
+    .dashboard-sidebar-nav {
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+
+    /* Ẩn vạch border-left khi ở giao diện ngang để nhìn cân đối hơn */
+    .dashboard-sidebar-link {
+        border-left: none;
+        border-bottom: 4px solid transparent;
+    }
+    .dashboard-sidebar-link.active {
+        border-bottom: 4px solid #2563eb;
+    }
+}
+
+@media (max-width: 576px) {
+    .dashboard-sidebar-nav {
+        flex-direction: column;
+        width: 100%;
+    }
+
+    /* Trả về border-left khi menu quay lại dạng dọc trên mobile */
+    .dashboard-sidebar-link {
+        border-bottom: none;
+        border-left: 4px solid transparent;
+    }
+    .dashboard-sidebar-link.active {
+        border-left: 4px solid #2563eb;
+    }
+}
+
+/* --- Global Sidebar Stretch System (Only for Desktop view) --- */
+@media (min-width: 993px) {
+    /* 1. Outer wrappers containing the sidebar */
+    .dashboard-wrapper,
+    .rfq-wrapper {
+        display: flex !important;
+        flex-direction: row !important;
+        align-items: stretch !important;
+        min-height: calc(100vh - 70px) !important;
+    }
+
+    /* 2. Direct wrappers of the sidebar (like .sidebar-wrapper) */
+    .sidebar-wrapper {
+        display: flex !important;
+        flex-direction: column !important;
+        align-self: stretch !important;
+        flex-shrink: 0 !important;
+        height: auto !important;
+        min-height: 100% !important;
+        width: 260px !important;
+        background: #ffffff !important;
+        border-right: 1px solid #e2e8f0 !important;
+    }
+
+    /* 3. The sidebar itself */
+    .dashboard-sidebar {
+        flex-grow: 1 !important;
+        align-self: stretch !important;
+        min-height: 100% !important;
+        height: auto !important;
+    }
+}

@@ -1,0 +1,97 @@
+/*
+Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+Click nbfs://nbhost/SystemFileSystem/Templates/JSP_Servlet/CascadeStyleSheet.css to edit this template
+*/
+/* 
+    Created on : Jun 4, 2026, 4:16:18 PM
+    Author     : Admin
+*/
+
+body {
+    background: #f5f6f8;
+    font-family: Arial, sans-serif;
+}
+
+.card-custom {
+    background: white;
+    border-radius: 12px;
+    border: 1px solid #e5e7eb;
+    margin-bottom: 20px;
+    overflow: hidden;
+}
+
+.card-header-custom {
+    padding: 20px 28px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.section-content {
+    padding: 20px 28px;
+}
+
+.info-label {
+    font-size: 15px;
+    color: #555;
+    margin-bottom: 8px;
+}
+
+.info-value {
+    font-size: 18px;
+    color: #1f2937;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #ececec;
+}
+
+.empty-value {
+    color: #8b95a1;
+}
+
+.note-row {
+    margin-top: 20px;
+    font-size: 18px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.security-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 28px;
+    border-top: 1px solid #e5e7eb;
+}
+
+.security-left {
+    display: flex;
+    gap: 15px;
+    align-items: flex-start;
+}
+
+.security-icon {
+    font-size: 28px;
+    color: #334155;
+}
+
+.security-title {
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.security-desc {
+    color: #64748b;
+    margin-top: 4px;
+    line-height: 1.5;
+}
+
+.form-switch .form-check-input {
+    width: 50px;
+    height: 25px;
+}
+
+.required {
+    color: red;
+}
